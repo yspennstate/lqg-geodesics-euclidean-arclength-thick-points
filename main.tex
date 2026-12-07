@@ -1,0 +1,234 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\dimE}{\dim_{\mathrm E}}
+
+\title[Arclength of LQG geodesics]{The Euclidean arclength of LQG geodesics and their thick points}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We show that for the Liouville quantum gravity metric $D_h$ with parameter $\xi>0$ on the whole-plane Gaussian free field, almost surely, for every geodesic of finite length and every interior point $z$ of it, the time the geodesic spends in the ball $B_r(z)$ is $r^{\xi Q+o(1)}e^{\xi h_r(z)}$, where $h_r(z)$ is the circle average. So the Euclidean local dimensions of the $D_h$-length measure of the geodesic are $\xi(Q-a^\pm(z))$, with $a^\pm(z)$ the upper and lower thickness exponents. This bounds the Euclidean dimension of the points of a geodesic of upper thickness at least $a$ by $\xi(Q-a)$; for each level set on which the thickness exists, such a bound was known from work of Gwynne and Pfeffer for $\gamma\in(0,2)$ and of Pfeffer for all $\xi>0$. With $a=Q-1/\xi$ the points of upper thickness at least $a$ have dimension at most one, so, by a theorem of Fan and Goswami, every geodesic has a subset of full dimension on which the upper thickness is below $Q-1/\xi$; for $\gamma=\sqrt{8/3}$ this threshold is $-1/\sqrt6$. The typical thickness of geodesics, asked for by Ding, Dub\'edat and Gwynne, remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $h$ be a whole-plane Gaussian free field normalized so that its average on the unit circle is zero, fix $\xi>0$, and let $D_h$ be the Liouville quantum gravity (LQG) metric with parameter $\xi$, which exists and is unique for every $\xi>0$, in the subcritical~\cite{DDDF20,DFGPS20,GM21}, critical and supercritical phases~\cite{DG23a,Pfe24,DG23b}. The unique metric is a weak LQG metric in the sense of Pfeffer with normalizing constants $r^{\xi Q}$, and we use his setting~\cite{Pfe24}. Write $Q=Q(\xi)$ for the associated constant (for $\xi=\gamma/d_\gamma$ with $\gamma\in(0,2)$, $Q=2/\gamma+\gamma/2$), $h_r(z)$ for the average of $h$ on the circle $\partial B_r(z)$, and
+\[
+ a^+(z)=\limsup_{r\to0}\frac{h_r(z)}{\log(1/r)},\qquad a^-(z)=\liminf_{r\to0}\frac{h_r(z)}{\log(1/r)} .
+\]
+The thick points of level $a$ are $T^a=\{z: a^+(z)=a\}$, in the convention of the source of the question~\cite[Problem~5.3]{DDG21}. Ding, Dub\'edat and Gwynne asked which thickness a typical point of an LQG geodesic has, and for the dimension spectrum of thick points along geodesics~\cite[Problem~5.3]{DDG21}.
+
+Several results bear on this. Fix $a$ and consider the points where $h_r(z)/\log(1/r)$ converges to $a$. For $\gamma\in(0,2)$, Gwynne and Pfeffer~\cite[Proposition~2.5]{GP19} proved that almost surely, for every Borel set $X$, the Euclidean dimension of the set of such points in $X$ is at most $\xi(Q-a)$ times its $D_h$-dimension, and Pfeffer~\cite[Theorem~1.16]{Pfe24} proved that the two dimensions differ exactly by the factor $\xi(Q-a)$, for every $\xi>0$ and $a\in[-2,Q)$. Applied to a geodesic, the first result gives the exact-limit form of~\eqref{eq:dimE} for the single level $a$, and the second gives the exact-limit forms of~\eqref{eq:dimE} and~\eqref{eq:dimD}. Pfeffer also bounds the lower thickness on geodesic interiors~\cite[Lemma~2.25]{Pfe24}. Gwynne and Pfeffer proved KPZ relations for the LQG metric and an upper bound on the Euclidean dimension of geodesics~\cite{GP19}, and Fan and Goswami proved that this dimension is strictly larger than one~\cite[Theorem~1.1]{FG22}. Bhatia and Kavvadias proved that the dimensions of thick-point levels on interior segments of subcritical geodesics are deterministic~\cite[Theorem~1]{BK26} (where, for $a\ge0$, thick points are defined by a $\liminf$); for geodesics from a fixed point this goes back to Gwynne, Pfeffer and Sheffield~\cite[Theorem~1.8 and Remark~1.12]{GPS22}. Basu, Bhatia and Ganguly described the field seen from a typical point of an infinite geodesic sampled uniformly in the logarithm of $D_h$-length~\cite{BBG21}.
+
+We study the occupation measure of a geodesic. Let $P:[0,T]\to\C$ be a nonconstant $D_h$-geodesic of finite length parametrized by $D_h$-length, and let $\mu=P_*\,dt$, so that $\mu(B_r(z))$ is the $D_h$-time that $P$ spends in the Euclidean ball $B_r(z)$. Throughout, arclength means $D_h$-length: the Euclidean length of $P$ is infinite, since $\dimE P>1$~\cite[Theorem~1.1]{FG22}, and $\mu$ records how the $D_h$-length of $P$ is spread over Euclidean balls.
+
+\begin{theorem}\label{thm:main}
+Almost surely, simultaneously for every nonconstant $D_h$-geodesic $P:[0,T]\to\C$ of finite length and every $t\in(0,T)$, with $z=P(t)$,
+\begin{equation}\label{eq:main}
+ \log\mu(B_r(z))=\xi Q\log r+\xi h_r(z)+o(\log(1/r))\qquad(r\to0).
+\end{equation}
+Moreover the same holds with $\mu(B_r(z))$ replaced by the diameter of the time set $P^{-1}(B_r(z))$, that is, the time between the first and the last visit of $P$ to $B_r(z)$ (equivalently, the $D_h$-diameter of $P\cap B_r(z)$).
+\end{theorem}
+
+In other words, the lower and upper Euclidean local dimensions of $\mu$ at an interior point $z$ are $\xi(Q-a^+(z))$ and $\xi(Q-a^-(z))$. Since $\mu(B_r(z))\le T$, this excludes $a^+(z)>Q$ at interior points. This has content only when $Q<2$, since almost surely $a^+\le2$ everywhere~\cite[Lemma~3.1]{HMP10}; it also follows from~\cite[Proposition~1.11(a)]{Pfe24}, because points with $a^+>Q$ are singular and a geodesic of finite length contains no singular point.
+
+\begin{corollary}\label{cor:dims}
+Almost surely, for every nonconstant geodesic $P$ of finite length and every $a\le Q$,
+\begin{equation}\label{eq:dimE}
+ \dimE\big(P\cap\{a^+\ge a\}\big)\le \xi(Q-a),
+\end{equation}
+and for every $a<Q$,
+\begin{equation}\label{eq:dimD}
+ \dim_{D_h}(P\cap T^a)\le\min\Big\{1,\ \frac{\dimE(P\cap T^a)}{\xi(Q-a)}\Big\}.
+\end{equation}
+\end{corollary}
+
+For the level sets of exact limits, Pfeffer's theorem~\cite[Theorem~1.16]{Pfe24} gives equality in the dimension conversion. The new part of~\eqref{eq:dimE} and~\eqref{eq:dimD} is that they concern sets defined by $a^+$, which also contain the points where $h_r(z)/\log(1/r)$ has no limit, and that~\eqref{eq:dimE} bounds the whole set $\{a^+\ge a\}$, a union of uncountably many levels, at once. For $\gamma\in(0,2)$,~\eqref{eq:dimE} can also be obtained from the annulus bound of Gwynne and Pfeffer~\cite[Lemma~2.6]{GP19} and a Vitali covering argument; for general $\xi$ the across half of~\cite[Lemma~3.7]{Pfe24} plays the role of that bound. Here it follows from Theorem~\ref{thm:main}, which is uniform over all geodesics and all their interior points.
+
+\begin{corollary}\label{cor:bm}
+Let $\xi>0$. Almost surely, for every nonconstant geodesic $P$ of finite length, $\dimE(P\cap\{a^+\ge Q-1/\xi\})\le1$, and therefore $P\cap\{a^+<Q-1/\xi\}$ has the same Euclidean dimension as $P$. More generally, for every $0\le b<\dimE P$ the set $P\cap\{a^+<Q-b/\xi\}$ has Euclidean dimension $\dimE P$. For $\gamma=\sqrt{8/3}$, where $\xi=1/\sqrt6$ and $Q=5/\sqrt6$, the threshold $Q-1/\xi$ is $-1/\sqrt6$.
+\end{corollary}
+
+Corollary~\ref{cor:bm} restricts where the typical thickness of a geodesic can lie but does not determine it. By~\eqref{eq:main} the thickness levels along a geodesic are level sets of the Euclidean local dimension of its $D_h$-length measure $\mu$; their dimensions, and whether a single level carries full dimension, remain open. Since the levels are uncountably many, a bound on each level does not bound their union.
+
+\section{Two estimates}
+
+We use two inputs. The first is Pfeffer's estimate on distances across and around square annuli. For a dyadic square $S$ of side $s$ with centre $v_S$, let $A_S$ be the closed region between the squares concentric with $S$ of sides $2s$ and $3s$. Let $\mathrm{across}(A_S)$ be the $D_h$-distance between the inner and outer boundaries of $A_S$ along paths in $A_S$, and $\mathrm{around}(A_S)$ the infimum of the $D_h$-lengths of loops in $A_S$ separating its two boundaries.
+
+\begin{lemma}[{\cite[Lemmas~3.4 and~3.7]{Pfe24}}]\label{lem:annulus}
+For every $\eta>0$ and every bounded box $V$, almost surely there is $n_0$ such that for all $n\ge n_0$ and every dyadic square $S$ of side $s=2^{-n}$ that intersects $V$,
+\[
+ \mathrm{across}(A_S)\ge s^{\xi Q+\eta}e^{\xi h_s(v_S)},\qquad \mathrm{around}(A_S)\le s^{\xi Q-\eta}e^{\xi h_s(v_S)} .
+\]
+\end{lemma}
+
+Lemma~3.7 of~\cite{Pfe24}, applied with $\mathfrak r=1$ and with its parameter $\zeta<\eta/\xi$, gives, with superexponentially high probability as $n\to\infty$ and simultaneously for all squares of level $n$ that intersect $V$ (its proof includes the union bound over these squares), the bounds of Lemma~\ref{lem:annulus} with $s^{\xi Q\pm\eta}$ replaced by $\mathfrak c_1s^{\xi(Q\pm\zeta)}$. For the LQG metric $\mathfrak c_1=1$; in any case the constant and the factor $s^{\pm\xi\zeta}$ are absorbed into $s^{\pm\eta}$ for large $n$, and the Borel--Cantelli lemma gives Lemma~\ref{lem:annulus}.
+
+The second is a uniform comparison of circle averages.
+
+\begin{lemma}\label{lem:circle}
+Fix $0<c<C$ and a bounded box $V$. Almost surely,
+\[
+ \sup\Big\{|h_s(w)-h_r(z)|:\ z\in V,\ |z-w|\le Cr,\ cr\le s\le Cr\Big\}=o(\log(1/r))\qquad(r\to0).
+\]
+\end{lemma}
+
+\begin{proof}
+For $n\ge1$ cover $V$ by $O(2^{2n})$ cells of side $2^{-n}$. For a cell with centre $x$, the process $(z,r,w,s)\mapsto h_s(w)-h_r(z)$, restricted to the parameters with $z$ in the cell, $r\in[2^{-n-1},2^{-n}]$, $|z-w|\le Cr$ and $cr\le s\le Cr$, is a centred continuous Gaussian process on a compact parameter set, whose law does not depend on the cell or on $n$ because the whole-plane field modulo additive constants is invariant under translation and scaling. (The circle-average process has a jointly continuous version~\cite[Proposition~3.1]{DS11}, \cite[Proposition~2.1]{HMP10}; these are stated for a zero-boundary GFF, and on a bounded domain the whole-plane field differs from one by a harmonic function.) By Fernique's theorem~\cite{Fer70} its supremum $M$ satisfies $\Pb(M>u)\le e^{-\kappa u^2}$ for large $u$ and some $\kappa>0$. For $\epsilon>0$, the probability that some cell of level $n$ has supremum above $\epsilon n$ is $O(2^{2n}e^{-\kappa\epsilon^2n^2})$, which is summable in $n$. The Borel--Cantelli lemma and a countable union over $\epsilon$ give the claim.
+\end{proof}
+
+Finally, $D_h$-geodesics of finite length are continuous for the Euclidean metric~\cite[Proposition~1.10]{Pfe24}, also in the supercritical phase.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Fix $\eta>0$ and a bounded box $V$, and work on the almost sure event of Lemmas~\ref{lem:annulus} and~\ref{lem:circle}; all geodesics and points are chosen afterwards. Let $P$ be a geodesic contained in $V$, let $t\in(0,T)$, $z=P(t)$, and let $r$ be small enough that both endpoints of $P$ lie outside $B_{100r}(z)$.
+
+\emph{Lower bound.} Let $S$ be the dyadic square containing $z$ with side $s\in[r/16,r/8]$. Every point of the outer square of $A_S$ is within distance $2\sqrt2\,s<r$ of $z$, so $A_S\subset B_r(z)$. The geodesic, followed from $z$ until its first exit from the outer square towards its terminal endpoint, crosses $A_S$, and this part of it lies in $B_r(z)$. Hence $\mu(B_r(z))\ge\mathrm{across}(A_S)\ge s^{\xi Q+\eta}e^{\xi h_s(v_S)}$. Since $s\asymp r$ and $|v_S-z|\le s$, Lemma~\ref{lem:circle} gives $\log\mu(B_r(z))\ge\xi Q\log r+\xi h_r(z)-(\eta+o(1))\log(1/r)$.
+
+\emph{Upper bound.} Let $S$ be the dyadic square containing $z$ with side $s\in[4r,8r]$. The inner square of $A_S$ contains $\overline B_r(z)$, and both endpoints of $P$ lie outside its outer square. By Lemma~\ref{lem:annulus}, $\mathrm{around}(A_S)\le s^{\xi Q-\eta}e^{\xi h_s(v_S)}$, so there is a loop $\Gamma\subset A_S$ separating the two boundaries of $A_S$ with $D_h$-length at most $2s^{\xi Q-\eta}e^{\xi h_s(v_S)}$. Let $t_1$ be the last time before the first visit of $P$ to $\overline B_r(z)$ at which $P$ is on $\Gamma$, and $t_2$ the first time after the last visit at which $P$ is on $\Gamma$; both exist because $P$ starts and ends outside the outer square and is continuous, so the set of times at which $P$ lies on the compact set $\Gamma$ is closed. Since $P$ is a geodesic, $t_2-t_1=D_h(P(t_1),P(t_2))\le\mathrm{length}(\Gamma)\le2s^{\xi Q-\eta}e^{\xi h_s(v_S)}$. All visits of $P$ to $B_r(z)$ occur during $[t_1,t_2]$, so both $\mu(B_r(z))$ and the time between the first and last visit are at most $2s^{\xi Q-\eta}e^{\xi h_s(v_S)}$. By Lemma~\ref{lem:circle} again, $\log\mu(B_r(z))\le\xi Q\log r+\xi h_r(z)+(\eta+o(1))\log(1/r)$.
+
+Letting $\eta\downarrow0$ along a sequence and exhausting $\C$ by countably many boxes proves Theorem~\ref{thm:main}. \qed
+
+\section{Proofs of the corollaries}
+
+\begin{proof}[Proof of Corollary~\ref{cor:dims}]
+We use the fact that for a finite Borel measure $\mu$ and $k\ge0$, the set of points where the lower local dimension of $\mu$ is at most $k$ has Hausdorff dimension at most $k$. Indeed, fix $b>k$ and $\delta>0$; each such point is the centre of balls of radius less than $\delta$ with $\mu(B_r(z))\ge r^b$. By the Vitali covering lemma there is a countable disjoint subfamily whose fivefold enlargements cover the set, and $\sum_i(10r_i)^b\le10^b\sum_i\mu(B_{r_i}(z_i))\le10^b\mu(\C)$, so the $10\delta$-approximate $b$-dimensional Hausdorff measure of the set is at most $10^b\mu(\C)$ and its $b$-dimensional Hausdorff measure is finite.
+
+By Theorem~\ref{thm:main}, the lower local dimension of $\mu$ at an interior point $z$ is $\xi(Q-a^+(z))$, which is at most $\xi(Q-a)$ when $a^+(z)\ge a$. The two endpoints do not affect dimensions. This proves~\eqref{eq:dimE}.
+
+For~\eqref{eq:dimD}, let $a<Q$, $k=\xi(Q-a)$ and $\epsilon\in(0,k)$. By the second statement of Theorem~\ref{thm:main}, for each $z\in P\cap T^a$ in the interior there is $r_0(z)>0$ such that for $r<r_0(z)$ the set $P^{-1}(B_r(z))$ has diameter at most $r^{k-\epsilon}$. Split the interior points of $P\cap T^a$ into the countably many sets $E_j=\{z: r_0(z)>1/j\}$. A set of diameter $d<1/(2j)$ that meets $E_j$ lies in a ball of radius $2d$ centred at a point of $E_j$, so for Hausdorff measures it suffices to consider covers by such balls, at the cost of a constant factor. A cover of $E_j$ by Euclidean balls $B_{r_i}(z_i)$ with $z_i\in E_j$ and $r_i<1/j$ pulls back to a cover of $P^{-1}(E_j)$ by sets of diameter at most $r_i^{k-\epsilon}$, and $P$ is an isometry from $[0,T]$ onto its image for $D_h$. Hence $\dim_{D_h}(E_j)\le\dimE(E_j)/(k-\epsilon)$. Taking the supremum over $j$ and letting $\epsilon\downarrow0$ gives the bound by $\dimE(P\cap T^a)/k$; the bound by one holds because $P\cap T^a$ is the isometric image of a subset of an interval.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bm}]
+With $a=Q-1/\xi$, $\xi(Q-a)=1$, so~\eqref{eq:dimE} gives $\dimE(P\cap\{a^+\ge Q-1/\xi\})\le1$. Fan and Goswami proved that, for each $\xi>0$, almost surely $\dimE P>1$ for every geodesic~\cite[Theorem~1.1]{FG22}. Since the dimension of a union of two sets is the larger of their dimensions, $\dimE(P\cap\{a^+<Q-1/\xi\})=\dimE P$. For $\gamma=\sqrt{8/3}$ we have $d_\gamma=4$, $\xi=\gamma/d_\gamma=1/\sqrt6$, $Q=2/\gamma+\gamma/2=5/\sqrt6$ and $Q-1/\xi=-1/\sqrt6$. The same argument with $a=Q-b/\xi$ gives the last statement.
+\end{proof}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+This paper uses no data and no code.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main} and its corollaries (Sections~3 and~4) were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The results this work rests on are due to Pfeffer~\cite{Pfe24}, Gwynne and Pfeffer~\cite{GP19} and Fan and Goswami~\cite{FG22}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BBG21}
+R.~Basu, M.~Bhatia and S.~Ganguly,
+\emph{Environment seen from infinite geodesics in Liouville quantum gravity},
+Ann.\ Probab.\ \textbf{52} (2024), 1399--1486. \url{https://doi.org/10.1214/23-AOP1671}
+
+\bibitem{BK26}
+M.~Bhatia and K.~Kavvadias,
+\emph{Uniformity of extremal behaviour along geodesics in Liouville quantum gravity},
+arXiv:2608.22693 (2026).
+
+\bibitem{DDDF20}
+J.~Ding, J.~Dub\'edat, A.~Dunlap and H.~Falconet,
+\emph{Tightness of Liouville first passage percolation for $\gamma\in(0,2)$},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{132} (2020), 353--403. \url{https://doi.org/10.1007/s10240-020-00121-1}
+
+\bibitem{DDG21}
+J.~Ding, J.~Dub\'edat and E.~Gwynne,
+\emph{Introduction to the Liouville quantum gravity metric},
+in: Proceedings of the International Congress of Mathematicians 2022, Vol.~6, EMS Press, 2023, 4212--4244. \url{https://doi.org/10.4171/ICM2022/40}
+
+\bibitem{DG23a}
+J.~Ding and E.~Gwynne,
+\emph{Tightness of supercritical Liouville first passage percolation},
+J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), 3833--3911. \url{https://doi.org/10.4171/JEMS/1273}
+
+\bibitem{DG23b}
+J.~Ding and E.~Gwynne,
+\emph{Uniqueness of the critical and supercritical Liouville quantum gravity metrics},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{126} (2023), 216--333. \url{https://doi.org/10.1112/plms.12492}
+
+\bibitem{DFGPS20}
+J.~Dub\'edat, H.~Falconet, E.~Gwynne, J.~Pfeffer and X.~Sun,
+\emph{Weak LQG metrics and Liouville first passage percolation},
+Probab.\ Theory Related Fields \textbf{178} (2020), 369--436. \url{https://doi.org/10.1007/s00440-020-00979-6}
+
+\bibitem{DS11}
+B.~Duplantier and S.~Sheffield,
+\emph{Liouville quantum gravity and KPZ},
+Invent.\ Math.\ \textbf{185} (2011), 333--393. \url{https://doi.org/10.1007/s00222-010-0308-1}
+
+\bibitem{FG22}
+Z.~Fan and S.~Goswami,
+\emph{Roughness of geodesics in Liouville quantum gravity},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{60} (2024), 2194--2210. \url{https://doi.org/10.1214/23-AIHP1377}
+
+\bibitem{Fer70}
+X.~Fernique,
+\emph{Int\'egrabilit\'e des vecteurs gaussiens},
+C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ A \textbf{270} (1970), 1698--1699.
+
+\bibitem{GM21}
+E.~Gwynne and J.~Miller,
+\emph{Existence and uniqueness of the Liouville quantum gravity metric for $\gamma\in(0,2)$},
+Invent.\ Math.\ \textbf{223} (2021), 213--333. \url{https://doi.org/10.1007/s00222-020-00991-6}
+
+\bibitem{GP19}
+E.~Gwynne and J.~Pfeffer,
+\emph{KPZ formulas for the Liouville quantum gravity metric},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{375} (2022), 8297--8324. \url{https://doi.org/10.1090/tran/8085}
+
+\bibitem{GPS22}
+E.~Gwynne, J.~Pfeffer and S.~Sheffield,
+\emph{Geodesics and metric ball boundaries in Liouville quantum gravity},
+Probab.\ Theory Related Fields \textbf{182} (2022), 905--954. \url{https://doi.org/10.1007/s00440-022-01112-5}
+
+\bibitem{HMP10}
+X.~Hu, J.~Miller and Y.~Peres,
+\emph{Thick points of the Gaussian free field},
+Ann.\ Probab.\ \textbf{38} (2010), 896--926. \url{https://doi.org/10.1214/09-AOP498}
+
+\bibitem{Pfe24}
+J.~Pfeffer,
+\emph{Weak Liouville quantum gravity metrics with matter central charge $\mathbf c\in(-\infty,25)$},
+Probab.\ Math.\ Phys.\ \textbf{5} (2024), 545--608. \url{https://doi.org/10.2140/pmp.2024.5.545}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
